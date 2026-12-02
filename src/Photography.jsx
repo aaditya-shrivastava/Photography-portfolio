@@ -20,10 +20,13 @@ export function Photograph({ photo, sizes = gallerySizes, priority = false, view
 }
 
 export function CollectionIndex({ collections }) {
-  return <div className="collection-grid">
-    {collections.map((collection, index) => <a className="collection" href={route(collection.id)} key={collection.id}>
-      <div className="cover"><Photograph photo={collection.cover} priority={index === 0} /></div>
-      <div className="collection-label"><h2>{collection.title}</h2><span>{collection.photos.length} photographs</span></div>
+  return <div className="selected-collections collection-index">
+    {collections.map((collection, index) => <a className="selected-tile" href={route(collection.id)} key={collection.id}>
+      <div className="selected-cover"><Photograph photo={collection.cover} priority={index < 3} /></div>
+      <div className="collection-index-label">
+        <h2>{collection.title}</h2>
+        <span className="collection-count" style={{ display: 'block', marginTop: 4, color: 'var(--muted)', fontSize: '.875rem' }}>{collection.photos.length} photographs</span>
+      </div>
     </a>)}
   </div>
 }
