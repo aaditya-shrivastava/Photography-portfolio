@@ -25,7 +25,6 @@ export function CollectionIndex({ collections }) {
       <div className="selected-cover"><Photograph photo={collection.cover} priority={index < 3} /></div>
       <div className="collection-index-label">
         <h2>{collection.title}</h2>
-        <span className="collection-count" style={{ display: 'block', marginTop: 4, color: 'var(--muted)', fontSize: '.875rem' }}>{collection.photos.length} photographs</span>
       </div>
     </a>)}
   </div>
