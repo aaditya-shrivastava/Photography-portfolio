@@ -1,11 +1,14 @@
-// Add reviewed photographs here. Paths are relative to public/.
-// Example: {src:'photos/portraits/example.jpg',alt:'Portrait description'}
-export const collections = [
-  {id:'portraits',title:'Portraits',photos:[]},
-  {id:'street',title:'Street',photos:[]},
-  {id:'food-product',title:'Food & Product',photos:[]},
-  {id:'architecture',title:'Architecture',photos:[]},
-  {id:'events',title:'Events',photos:[]},
-  {id:'personal',title:'Personal Projects',photos:[]},
-];
-export const selectedWorks = [];
+import inventory from './photo-inventory.json'
+
+const byId = new Map(inventory.photos.map(photo => [photo.id, photo]))
+
+export const selectedWorks = inventory.home.map(id => byId.get(id))
+export const collections = inventory.collections.map(collection => {
+  const photos = inventory.photos
+    .filter(photo => photo.collection === collection.id)
+    .sort((a, b) => a.order - b.order)
+  return { ...collection, photos, cover: photos.find(photo => photo.coverEligible) }
+})
+
+export const asset = path => import.meta.env.BASE_URL + path
+export const route = id => id === 'home' ? '#/' : '#/' + id

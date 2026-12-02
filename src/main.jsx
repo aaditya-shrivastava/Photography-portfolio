@@ -1,14 +1,124 @@
-import React,{useEffect,useRef,useState} from 'react';
-import {createRoot} from 'react-dom/client';
-import {collections,selectedWorks} from './collections';
-import './style.css';
-const asset = p=>import.meta.env.BASE_URL+p;
-function App(){
- const [page,setPage]=useState(location.hash.slice(1)||'home'); const [menu,setMenu]=useState(false); const [active,setActive]=useState(null); const dialog=useRef(null);
- useEffect(()=>{const change=()=>{setPage(location.hash.slice(1)||'home');setMenu(false);setActive(null);window.scrollTo(0,0)};window.addEventListener('hashchange',change);return()=>window.removeEventListener('hashchange',change)},[]);
- const album=collections.find(c=>c.id===page);const photos=album?.photos??selectedWorks;
- useEffect(()=>{if(active!==null&&!dialog.current.open)dialog.current.showModal();if(active===null&&dialog.current.open)dialog.current.close()},[active]);
- const move=d=>setActive(i=>i===null||!photos.length?null:(i+d+photos.length)%photos.length);
- const link=(id,label)=><a key={id} href={'#'+id} aria-current={page===id?'page':undefined}>{label}</a>;
- return <><header><a className="brand" href="#home">AADITYA<br/>SHRIVASTAVA<small>PHOTOGRAPHY</small></a><button className="menu" onClick={()=>setMenu(!menu)} aria-expanded={menu}>Menu</button><nav className={menu?'open':''}>{link('home','Home')}{link('photography','Photography')}<div className="sub">{link('selected','Selected Works')}{collections.map(c=>link(c.id,c.title))}</div>{link('about','About')}{link('contact','Contact')}</nav><footer>© Aaditya Shrivastava</footer></header><main><h1>{album?.title??({home:'Selected Works',selected:'Selected Works',photography:'Photography',about:'About',contact:'Contact'}[page]||'Page not found')}</h1>{page==='photography'?<div className="albums">{collections.map(c=><a href={'#'+c.id} key={c.id}>{c.photos[0]?<img src={asset(c.photos[0].src)} alt={c.photos[0].alt}/>:<div className="placeholder"/>}<span>{c.title}</span></a>)}</div>:page==='about'?<p>Photographer based in India. Artist biography and statement to be added.</p>:page==='contact'?<p>Contact and social links to be added.</p>:album||page==='home'||page==='selected'?photos.length?<div className="gallery">{photos.map((p,i)=><button key={p.src} onClick={()=>setActive(i)} aria-label={'View '+p.alt}><img src={asset(p.src)} alt={p.alt} loading="lazy"/></button>)}</div>:<p className="empty">Photographs will appear here once the collection is curated.</p>:<a href="#home">Return home</a>}</main><dialog ref={dialog} onClose={()=>setActive(null)} onKeyDown={e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}}>{active!==null&&photos[active]&&<><button className="close" onClick={()=>setActive(null)} aria-label="Close">×</button><button onClick={()=>move(-1)} aria-label="Previous">‹</button><img src={asset(photos[active].src)} alt={photos[active].alt}/><button onClick={()=>move(1)} aria-label="Next">›</button><p>{active+1} / {photos.length}</p></>}</dialog></>}
-createRoot(document.getElementById('root')).render(<App/>);
+import React, { useEffect, useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { asset, collections, route, selectedWorks } from './collections'
+import { CollectionIndex, Gallery } from './Photography'
+import { site } from './site'
+import './style.css'
+
+const collectionById = new Map(collections.map(collection => [collection.id, collection]))
+const pages = {
+  home: 'Selected Works',
+  photography: 'Collections',
+  about: 'About',
+  contact: 'Contact',
+}
+
+function readRoute() {
+  const id = location.hash.replace(/^#\/?/, '')
+  return id === '' || id === 'selected' ? 'home' : id
+}
+
+function Sidebar({ page, menu, setMenu }) {
+  const link = (id, label) => <a key={id} href={route(id)}
+    aria-current={page === id ? 'page' : undefined} onClick={() => setMenu(false)}>{label}</a>
+
+  return <header className="sidebar">
+    <a className="wordmark" href={route('home')} aria-label={site.name + ' — Selected Works'} onClick={() => setMenu(false)}>
+      Aaditya<br />Shrivastava
+      <span>{site.title}</span>
+    </a>
+    <button className="menu-toggle" type="button" aria-expanded={menu} aria-controls="site-nav"
+      onClick={() => setMenu(!menu)}>{menu ? 'Close menu' : 'Menu'}</button>
+    <nav className={menu ? 'navigation is-open' : 'navigation'} aria-label="Main" id="site-nav">
+      {link('home', pages.home)}
+      {link('photography', pages.photography)}
+      <div className="subnav">{collections.map(collection => link(collection.id, collection.title))}</div>
+      {link('about', pages.about)}
+      {link('contact', pages.contact)}
+    </nav>
+    <small className="copyright">© {site.name}</small>
+  </header>
+}
+
+function Contact() {
+  const links = [
+    site.email && { label: site.email, url: 'mailto:' + site.email + '?subject=' + encodeURIComponent(site.enquirySubject) },
+    site.instagram && { label: 'Instagram', url: site.instagram },
+    ...site.profiles,
+  ].filter(Boolean)
+  return <section className="information">
+    <h2>Photography enquiries</h2>
+    {links.length ? <ul>{links.map(link => <li key={link.url}><a href={link.url}>{link.label}</a></li>)}</ul>
+      : <p>Contact details will be added here.</p>}
+  </section>
+}
+
+function App() {
+  const [page, setPage] = useState(readRoute)
+  const [menu, setMenu] = useState(false)
+  const main = useRef(null)
+  const album = collectionById.get(page)
+  const title = album?.title ?? (Object.hasOwn(pages, page) ? pages[page] : 'Page not found')
+
+  useEffect(() => {
+    const update = () => {
+      setPage(readRoute())
+      setMenu(false)
+      window.scrollTo(0, 0)
+      main.current.focus({ preventScroll: true })
+    }
+    window.addEventListener('hashchange', update)
+    return () => window.removeEventListener('hashchange', update)
+  }, [])
+
+  useEffect(() => {
+    const description = album?.description ?? ({
+      about: 'About Aaditya Shrivastava and the photography in this portfolio.',
+      contact: 'Photography enquiries and social profiles for Aaditya Shrivastava.',
+      photography: 'Browse the photography collections of Aaditya Shrivastava.',
+    })[page] ?? site.description
+    const fullTitle = title + ' | ' + site.name
+    const photo = album?.cover ?? selectedWorks[0]
+    const share = photo.sources[1] ?? photo.sources[0]
+    document.title = fullTitle
+    for (const [selector, value] of [
+      ['name="description"', description],
+      ['property="og:title"', fullTitle],
+      ['property="og:description"', description],
+      ['property="og:image"', new URL(asset(share.path), location.href).href],
+      ['property="og:image:alt"', photo.alt],
+    ]) document.querySelector('meta[' + selector + ']').content = value
+  }, [album, page, title])
+
+  return <>
+    <a className="skip" href="#main" onClick={event => {
+      event.preventDefault()
+      main.current.focus()
+    }}>Skip to content</a>
+    <Sidebar page={page} menu={menu} setMenu={setMenu} />
+    <main ref={main} tabIndex={-1} id="main">
+      {album && <a className="breadcrumb" href={route('photography')}>All collections</a>}
+      <div className="page-heading">
+        <h1>{title}</h1>
+        {page === 'home' && <a href={route('photography')}>View collections</a>}
+      </div>
+      {album && <p className="intro">{album.description}</p>}
+      {page === 'home' && <Gallery key={page} photos={selectedWorks} selected collectionById={collectionById} />}
+      {album && <Gallery key={album.id} photos={album.photos} />}
+      {page === 'photography' && <CollectionIndex collections={collections} />}
+      {page === 'about' && <section className="information">
+        <h2>{site.name}</h2>
+        <p>{site.biography || 'Aaditya Shrivastava’s photography portfolio brings together wildlife, street scenes, built spaces, landscapes, live performance and still life.'}</p>
+      </section>}
+      {page === 'contact' && <Contact />}
+      {title === 'Page not found' && <a href={route('home')}>Return to Selected Works</a>}
+      {(album || page === 'home') && <div className="page-end">
+        <a href={route(album ? collections[(collections.indexOf(album) + 1) % collections.length].id : 'photography')}>
+          {album ? 'Next collection: ' + collections[(collections.indexOf(album) + 1) % collections.length].title : 'Explore all collections'}
+        </a>
+      </div>}
+    </main>
+  </>
+}
+
+createRoot(document.getElementById('root')).render(<App />)

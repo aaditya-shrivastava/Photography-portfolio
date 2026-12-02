@@ -1,0 +1,495 @@
+{
+  "home": [
+    74,
+    4,
+    30,
+    38,
+    24,
+    18,
+    71,
+    77,
+    55
+  ],
+  "collections": [
+    {
+      "id": "wildlife",
+      "title": "Wildlife",
+      "description": "Animals in shade, open water and the forest canopy.",
+      "photos": [
+        74,
+        72,
+        7,
+        32,
+        76,
+        5,
+        35,
+        34,
+        68,
+        42,
+        65,
+        77
+      ]
+    },
+    {
+      "id": "street",
+      "title": "Street & People",
+      "description": "Portraits and passing moments in shared spaces.",
+      "photos": [
+        38,
+        15,
+        27,
+        6,
+        13,
+        55,
+        52,
+        51,
+        4,
+        62,
+        63,
+        12,
+        36
+      ]
+    },
+    {
+      "id": "architecture",
+      "title": "Built Forms",
+      "description": "Street corners, stone corridors and the spaces above them.",
+      "photos": [
+        24,
+        2,
+        54,
+        30,
+        22,
+        17,
+        23
+      ]
+    },
+    {
+      "id": "landscape",
+      "title": "Land & Sky",
+      "description": "Water, rock, and the changing light above them.",
+      "photos": [
+        71,
+        67,
+        20,
+        16,
+        64,
+        19
+      ]
+    },
+    {
+      "id": "stage",
+      "title": "Stage & Ritual",
+      "description": "Performance, festival crowds and the light that shapes them.",
+      "photos": [
+        18,
+        9,
+        40,
+        29,
+        31,
+        37,
+        41,
+        45
+      ]
+    },
+    {
+      "id": "still-life",
+      "title": "Still Life",
+      "description": "Objects and small details in available light.",
+      "photos": [
+        53,
+        11,
+        56,
+        57,
+        60
+      ]
+    }
+  ],
+  "notes": [
+    [
+      "White flower against dark leaves in monochrome",
+      "Land & Sky",
+      "Monochrome variant of #19."
+    ],
+    [
+      "Twin street lamps framed by branches and a brick building",
+      "Built Forms",
+      null
+    ],
+    [
+      "Squirrel peering through a tangle of branches",
+      "Wildlife",
+      "Similar to #58, with foliage interrupting the subject. #5 and #65 give the wildlife sequence clearer silhouettes."
+    ],
+    [
+      "Child beside a bright window between dark curtains in monochrome",
+      "Street & People",
+      null
+    ],
+    [
+      "Squirrel resting in the fork of a tree",
+      "Wildlife",
+      null
+    ],
+    [
+      "Two riders on a scooter, with the driver smiling",
+      "Street & People",
+      null
+    ],
+    [
+      "Monkeys clustered on a rocky slope",
+      "Wildlife",
+      null
+    ],
+    [
+      "Green parrot with a vivid head against grey branches",
+      "Wildlife",
+      "The isolated colour effect breaks the gallery's colour rhythm."
+    ],
+    [
+      "Side profile of a singer with a microphone in a dark crowd",
+      "Stage & Ritual",
+      null
+    ],
+    [
+      "Tiger lying in the shade and looking towards the camera",
+      "Wildlife",
+      "Similar pose and setting to #75. #74 and #77 offer more distinct compositions."
+    ],
+    [
+      "Clay pot resting on a wooden surface in monochrome",
+      "Still Life",
+      null
+    ],
+    [
+      "Grey-haired person beside a stair rail in monochrome",
+      "Street & People",
+      null
+    ],
+    [
+      "Child holding an object to their mouth beside a railing",
+      "Street & People",
+      null
+    ],
+    [
+      "Person carrying a guitar case along a tree-lined path",
+      "Street & People",
+      "Rear-facing subject has less visual separation than #52."
+    ],
+    [
+      "Grey-bearded man in a dark jacket looking back",
+      "Street & People",
+      null
+    ],
+    [
+      "Bird silhouettes crossing a pink and orange sky",
+      "Land & Sky",
+      null
+    ],
+    [
+      "Stone pavilion against an orange sunset",
+      "Built Forms",
+      null
+    ],
+    [
+      "Singer pointing upwards beside a plume of stage smoke",
+      "Stage & Ritual",
+      null
+    ],
+    [
+      "White flower surrounded by glossy green leaves",
+      "Land & Sky",
+      null
+    ],
+    [
+      "Lone figure above a railing under a cloudy sky",
+      "Land & Sky",
+      null
+    ],
+    [
+      "Blue reservoir between wooded hills",
+      "Land & Sky",
+      "Same reservoir subject as #67, which has a stronger rocky foreground."
+    ],
+    [
+      "Carved temple tower seen from below",
+      "Built Forms",
+      null
+    ],
+    [
+      "Domed stone shrine with steps and an arched doorway",
+      "Built Forms",
+      null
+    ],
+    [
+      "Repeating stone doorways receding into a dark corridor",
+      "Built Forms",
+      null
+    ],
+    [
+      "Small mammal with pointed ears looking over a shadowed ledge",
+      "Wildlife",
+      "Paired with #26. The ledge obscures most of the animal, while #34 gives the subject more room."
+    ],
+    [
+      "Small mammal partly hidden behind a dark ledge",
+      "Wildlife",
+      "Wider variant of #25 with more empty foreground."
+    ],
+    [
+      "Cyclist carrying leafy branches along a sunlit road",
+      "Street & People",
+      null
+    ],
+    [
+      "Cyclist carrying branches with another rider behind",
+      "Street & People",
+      "Alternate cyclist frame. #27 isolates the rider against the light."
+    ],
+    [
+      "Flower-covered Ganesha figure among blurred foreground details",
+      "Stage & Ritual",
+      null
+    ],
+    [
+      "Domed pavilion beside a lake beneath overhanging leaves",
+      "Built Forms",
+      null
+    ],
+    [
+      "Singer in profile among cameras and blue stage haze",
+      "Stage & Ritual",
+      null
+    ],
+    [
+      "Two orange and green parrots leaning together on a branch",
+      "Wildlife",
+      null
+    ],
+    [
+      "Blue and white budgerigar perched among thin branches",
+      "Wildlife",
+      "The small subject has less separation than the selected bird portraits."
+    ],
+    [
+      "Pointed-eared mammal in dappled shade",
+      "Wildlife",
+      null
+    ],
+    [
+      "Long-tailed animal crouched on a horizontal log",
+      "Wildlife",
+      null
+    ],
+    [
+      "Wet lane seen from under a dark overhang in monochrome",
+      "Street & People",
+      null
+    ],
+    [
+      "Crowd gathered around a bright red Ganesha figure",
+      "Stage & Ritual",
+      null
+    ],
+    [
+      "Seated figure with a backpack in a lattice of afternoon shadows",
+      "Street & People",
+      null
+    ],
+    [
+      "Singer under blue stage lights",
+      "Stage & Ritual",
+      "Motion softness competes with the singer's gesture. #18 and #45 carry the stage sequence."
+    ],
+    [
+      "Bassist under red and white stage lights",
+      "Stage & Ritual",
+      null
+    ],
+    [
+      "Guitarist in yellow light and pink haze",
+      "Stage & Ritual",
+      null
+    ],
+    [
+      "Dark boar in profile against a blurred field",
+      "Wildlife",
+      null
+    ],
+    [
+      "Distant performer on a dark stage edged in pink light",
+      "Stage & Ritual",
+      "Dark frame with a distant subject. #40 gives the instrumentalist clearer emphasis."
+    ],
+    [
+      "Guitarist under purple light with audience silhouettes",
+      "Stage & Ritual",
+      "Repeats the guitarist subject and palette of #41 with a more obstructed view."
+    ],
+    [
+      "Singer framed by fans of blue-white light",
+      "Stage & Ritual",
+      null
+    ],
+    [
+      "Singer beneath two blue spotlights",
+      "Stage & Ritual",
+      "Softer alternate of the blue-lit singer in #45."
+    ],
+    [
+      "Motion-blurred singer under red stage lights",
+      "Stage & Ritual",
+      "Motion blur makes the gesture harder to read."
+    ],
+    [
+      "Long-tailed animal on a log against a dark background",
+      "Wildlife",
+      "Darker alternate of #35."
+    ],
+    [
+      "Grey-haired figure by a staircase in a tighter monochrome frame",
+      "Street & People",
+      "Tighter alternate of #12."
+    ],
+    [
+      "Clay pot on a wooden surface in a tighter monochrome frame",
+      "Still Life",
+      "Tighter alternate of #11."
+    ],
+    [
+      "Person sweeping a sunlit court beside a fence",
+      "Street & People",
+      null
+    ],
+    [
+      "Person walking away in a yellow coat with a large bag",
+      "Street & People",
+      null
+    ],
+    [
+      "Glasses and a wooden cutlery holder on a sunlit table",
+      "Still Life",
+      null
+    ],
+    [
+      "View up through a many-sided stone atrium towards a skylight",
+      "Built Forms",
+      null
+    ],
+    [
+      "White-bearded man in red with a white scarf",
+      "Street & People",
+      null
+    ],
+    [
+      "Ring and small jewellery details among pale folds of fabric",
+      "Still Life",
+      null
+    ],
+    [
+      "Sewing machine reflected on a glossy worktable",
+      "Still Life",
+      null
+    ],
+    [
+      "Squirrel almost hidden in dark branches",
+      "Wildlife",
+      "Wider alternate of #3 with the squirrel more obscured."
+    ],
+    [
+      "Crocodile head resting at the waterline",
+      "Wildlife",
+      "Wider alternate of #76, whose tighter framing holds attention."
+    ],
+    [
+      "Wireless earbuds in an open case against a dark background",
+      "Still Life",
+      null
+    ],
+    [
+      "Bright winged shape against a black background",
+      "Wildlife",
+      "Subject is difficult to read against the large black field."
+    ],
+    [
+      "Fruit vendor behind green and yellow produce",
+      "Street & People",
+      null
+    ],
+    [
+      "Cat curled up on a stone ledge beside a lane",
+      "Street & People",
+      null
+    ],
+    [
+      "Moon visible between dark clouds",
+      "Land & Sky",
+      null
+    ],
+    [
+      "Squirrel reaching towards a fibrous cluster among branches",
+      "Wildlife",
+      null
+    ],
+    [
+      "Child lit by a window between dark curtains in colour",
+      "Street & People",
+      "Colour alternate of #4. The monochrome frame emphasizes the window light."
+    ],
+    [
+      "Rocky foreground overlooking a wooded peninsula in blue water",
+      "Land & Sky",
+      null
+    ],
+    [
+      "Green and red parrot perched against a dark background",
+      "Wildlife",
+      null
+    ],
+    [
+      "Seated figure with a backpack in a darker edit of a gridded walkway",
+      "Street & People",
+      "Darker alternate of #38."
+    ],
+    [
+      "Stone atrium and bright skylight in a cooler treatment",
+      "Built Forms",
+      "Cooler alternate of #54."
+    ],
+    [
+      "Waterfall dropping into a green ravine beneath clouds",
+      "Land & Sky",
+      null
+    ],
+    [
+      "Long-billed bird in profile against a blue-green background",
+      "Wildlife",
+      null
+    ],
+    [
+      "Backlit cyclist carrying branches towards the camera",
+      "Street & People",
+      "Alternate of #27. The selected frame has more separation around the rider."
+    ],
+    [
+      "Tiger resting its head on its forelegs",
+      "Wildlife",
+      null
+    ],
+    [
+      "Tiger looking forward with its mouth open against foliage",
+      "Wildlife",
+      "Similar pose to #10. The gallery uses the resting #74 and vertical #77."
+    ],
+    [
+      "Tight crocodile portrait at the edge of dark water",
+      "Wildlife",
+      null
+    ],
+    [
+      "Tiger in sidelight against a black background",
+      "Wildlife",
+      null
+    ]
+  ]
+}
