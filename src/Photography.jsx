@@ -32,8 +32,23 @@ export function Gallery({ photos, selected = false, collectionById }) {
   const [active, setActive] = useState(null)
   const opener = useRef(null)
 
+  if (selected) {
+    const featuredIds = [74, 4, 24, 71, 18, 53]
+    return <div className="selected-collections">
+      {featuredIds.map((id, index) => {
+        const collection = [...collectionById.values()].find(item => item.photos.some(photo => photo.id === id))
+        const photo = collection?.photos.find(item => item.id === id)
+        if (!photo) return null
+        return <a className="selected-tile" href={route(collection.id)} key={collection.id}>
+          <div className="selected-cover"><Photograph photo={photo} priority={index < 3} /></div>
+          <h2>{collection.title}</h2>
+        </a>
+      })}
+    </div>
+  }
+
   return <>
-    <div className={selected ? 'gallery selected-gallery' : 'gallery'}>
+    <div className="gallery">
       {photos.map((photo, index) => {
         return <figure className="frame" key={photo.id} style={{ '--photo-ratio': photo.aspectRatio }}>
           <button type="button" className="photo-button" onClick={event => {
