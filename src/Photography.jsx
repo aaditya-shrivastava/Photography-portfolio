@@ -1,8 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
 import { asset, route } from './collections'
 
-const gallerySizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 760px) 46vw, (max-width: 1650px) 38vw, 620px'
-const leadSizes = '(max-width: 760px) calc(100vw - 40px), (max-width: 1650px) 78vw, 1240px'
+const gallerySizes = '(max-width: 600px) calc(100vw - 40px), (max-width: 760px) 46vw, (max-width: 1100px) 36vw, (max-width: 1650px) 26vw, 440px'
 
 export function Photograph({ photo, sizes = gallerySizes, priority = false, viewer = false }) {
   const [failed, setFailed] = useState(false)
@@ -36,14 +35,13 @@ export function Gallery({ photos, selected = false, collectionById }) {
   return <>
     <div className={selected ? 'gallery selected-gallery' : 'gallery'}>
       {photos.map((photo, index) => {
-        const lead = selected && (index === 0 || index === 5)
-        return <figure className={lead ? 'frame wide' : 'frame'} key={photo.id} style={{ '--photo-ratio': photo.aspectRatio }}>
+        return <figure className="frame" key={photo.id} style={{ '--photo-ratio': photo.aspectRatio }}>
           <button type="button" className="photo-button" onClick={event => {
             opener.current = event.currentTarget
             setActive(index)
           }} aria-label={'View photograph: ' + photo.alt}>
-            <Photograph photo={photo} sizes={lead ? leadSizes : gallerySizes}
-              priority={index === 0} viewer={lead} />
+            <Photograph photo={photo} sizes={gallerySizes}
+              priority={selected || index < 3} />
           </button>
           {selected && <figcaption><a href={route(photo.collection)}>{collectionById.get(photo.collection).title}</a></figcaption>}
         </figure>
