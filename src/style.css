@@ -87,3 +87,38 @@ body.viewer-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Desktop selected work: aligned, row-major grid with uncropped photographs. */
+@media (min-width: 1101px) {
+  .gallery.selected-gallery {
+    display: grid;
+    columns: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+  .selected-gallery .frame {
+    display: grid;
+    grid-template-rows: auto auto;
+    margin: 0;
+    min-width: 0;
+    grid-column: auto;
+  }
+  .selected-gallery .photo-button {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: transparent;
+  }
+  .selected-gallery .photo-button .photo,
+  .selected-gallery .photo-button .image-error {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+  .selected-gallery figcaption {
+    margin: 10px 0 0;
+  }
+}
