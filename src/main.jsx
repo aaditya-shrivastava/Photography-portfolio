@@ -10,12 +10,11 @@ const collectionById = new Map(collections.map(collection => [collection.id, col
 const pages = {
   gallery: 'Gallery',
   about: 'About',
-  contact: 'Contact',
 }
 
 function readRoute() {
   const id = location.hash.replace(/^#\/?/, '')
-  return ['', 'home', 'selected', 'photography'].includes(id) || collectionById.has(id) ? 'gallery' : id
+  return ['', 'home', 'selected', 'photography', 'contact'].includes(id) || collectionById.has(id) ? 'gallery' : id
 }
 
 function Sidebar({ page, menu, setMenu }) {
@@ -32,23 +31,9 @@ function Sidebar({ page, menu, setMenu }) {
     <nav className={menu ? 'navigation is-open' : 'navigation'} aria-label="Main" id="site-nav">
       {link('gallery', pages.gallery)}
       {link('about', pages.about)}
-      {link('contact', pages.contact)}
     </nav>
     <small className="copyright">© {site.name}</small>
   </header>
-}
-
-function Contact() {
-  const links = [
-    site.email && { label: site.email, url: 'mailto:' + site.email + '?subject=' + encodeURIComponent(site.enquirySubject) },
-    site.instagram && { label: 'Instagram', url: site.instagram },
-    ...site.profiles,
-  ].filter(Boolean)
-  return <section className="information">
-    <h2>Photography enquiries</h2>
-    {links.length ? <ul>{links.map(link => <li key={link.url}><a href={link.url}>{link.label}</a></li>)}</ul>
-      : <p>Contact details will be added here.</p>}
-  </section>
 }
 
 function App() {
@@ -71,7 +56,6 @@ function App() {
   useEffect(() => {
     const description = ({
       about: 'About Aaditya Shrivastava and the photography in this portfolio.',
-      contact: 'Photography enquiries and social profiles for Aaditya Shrivastava.',
       gallery: 'Explore the complete curated photography gallery of Aaditya Shrivastava.',
     })[page] ?? site.description
     const fullTitle = title + ' | ' + site.name
@@ -99,7 +83,6 @@ function App() {
       </div>
       {page === 'gallery' && <FilterableGallery />}
       {page === 'about' && <About />}
-      {page === 'contact' && <Contact />}
       {title === 'Page not found' && <a href={route('gallery')}>Return to Gallery</a>}
     </main>
   </>

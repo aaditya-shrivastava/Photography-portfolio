@@ -8,9 +8,11 @@
 .about-feature { max-width:460px; width:100%; justify-self:end; }
 .about-page figcaption { font-size:.72rem; letter-spacing:.08em; }
 .about-chapter { display:grid; grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr); gap:24px; margin-top:clamp(48px,7vw,100px); padding-top:28px; border-top:1px solid var(--line); }
-.about-chapter h2,.about-contact h2 { font-size:clamp(29px,3.4vw,48px); }
-.about-diptych { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:24px; margin-top:36px; }
+.about-chapter h2 { font-size:clamp(29px,3.4vw,48px); }
+.about-diptych { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; gap:24px; margin-top:36px; }
 .about-link { display:inline-flex; align-items:center; gap:28px; border-bottom:1px solid var(--ink); padding:10px 0; margin-top:12px; font-size:.875rem; }
-.about-contact { margin-top:clamp(48px,7vw,100px); padding:clamp(24px,4vw,56px); background:#efede6; }
 @media(max-width:900px) { .about-hero,.about-chapter { grid-template-columns:1fr; } .about-feature { justify-self:start; } .about-chapter { gap:6px; } }
 @media(max-width:600px) { .about-diptych { grid-template-columns:1fr; } }
+
+/* Matching editorial frames, scoped to the Perspective photographs only. */
+.about-diptych .photo, .about-diptych .image-error { width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; object-position:center; }

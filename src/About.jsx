@@ -30,6 +30,5 @@ export default function About() {
       <p className="about-kicker">02 / The approach</p>
       <div><h2>Observe. Compose. Capture.</h2><p>I am interested in the interplay of natural light, texture, geometry and expression. The aim is to let the subject guide the photograph, whether the frame is quiet, energetic, intimate or expansive.</p><a className="about-link" href={route('gallery')}>Explore the gallery <span aria-hidden="true">↗</span></a></div>
     </section>
-    <section className="about-contact"><p className="about-kicker">03 / Connect</p><h2>Have something in mind?</h2><p>For photography enquiries, creative projects or collaborations, get in touch.</p><a className="about-link" href={route('contact')}>Contact me <span aria-hidden="true">↗</span></a></section>
   </article>
 }
