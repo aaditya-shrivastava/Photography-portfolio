@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState, useRef } from 'react'
 import { collections } from './collections'
 import { Photograph } from './Photography'
 import { site } from './site'
@@ -20,12 +20,30 @@ const links = [
 export default function Contact() {
   const hero = photos.find(p => p.id === 71)
   const detail = photos.find(p => p.id === 24)
-  function enquire(event) {
+  const [status, setStatus] = useState('idle')
+  const sending = useRef(false)
+  async function enquire(event) {
     event.preventDefault()
-    if (!site.email) return
-    const fields = new FormData(event.currentTarget)
-    const body = ['Name: '+fields.get('name'), 'Email: '+fields.get('email'), 'Project: '+fields.get('project'), '', fields.get('message')].join('\n')
-    window.location.href = 'mailto:'+site.email+'?subject='+encodeURIComponent(site.enquirySubject)+'&body='+encodeURIComponent(body)
+    if (!site.enquiryEndpoint || sending.current) return
+    const form = event.currentTarget
+    const fields = new FormData(form)
+    fields.set('_subject', site.enquirySubject)
+    sending.current = true
+    setStatus('sending')
+    try {
+      const response = await fetch(site.enquiryEndpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: fields,
+      })
+      if (!response.ok) throw new Error('Submission failed')
+      form.reset()
+      setStatus('success')
+    } catch {
+      setStatus('error')
+    } finally {
+      sending.current = false
+    }
   }
   return <article className="contact-page">
     <section className="contact-hero">
@@ -45,8 +63,8 @@ export default function Contact() {
         <div className="contact-fields"><label>Name<input name="name" autoComplete="name" required/></label><label>Email<input name="email" type="email" autoComplete="email" required/></label></div>
         <label>Project type<select name="project" required defaultValue=""><option value="" disabled>Select a project type</option>{projects.map(([title])=><option key={title}>{title}</option>)}</select></label>
         <label>Message<textarea name="message" rows={5} required/></label>
-        <button type="submit" disabled={!site.email}>Open email draft <span aria-hidden="true">↗</span></button>
-        <p className="contact-note">{site.email ? 'Opens your email application. Nothing is sent automatically.' : 'Enquiries are not enabled yet. A contact email must be configured first.'}</p>
+        <button type="submit" disabled={!site.enquiryEndpoint || status === 'sending'}>{status === 'sending' ? 'Sending...' : 'Send Enquiry'} <span aria-hidden="true">↗</span></button>
+        <p className="contact-note" role="status" aria-live="polite">{status === 'success' ? 'Thank you! Your enquiry has been submitted.' : status === 'error' ? 'Your enquiry could not be submitted. Please try again or contact me directly by email.' : !site.enquiryEndpoint ? 'Online enquiries are not available yet. Please contact me directly by email.' : 'Your enquiry will be sent directly. No email application is needed.'}</p>
       </form>
     </section>
   </article>
