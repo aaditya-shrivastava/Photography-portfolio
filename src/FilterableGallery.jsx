@@ -16,7 +16,7 @@ const filters = [
   ['Events', p => p.collection === 'stage' && !culture.has(p.id)],
   ['Culture', p => culture.has(p.id)],
   ['Product', p => products.has(p.id)],
-  ['Monochrome', p => /\bmonochrome\b/i.test(p.alt || '')],
+  ['Monochrome', p => new Set([4, 11, 12, 13, 36]).has(p.id)],
 ]
 
 // Interleave collections deterministically so the full gallery stays mixed and stable.
