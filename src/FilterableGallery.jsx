@@ -8,13 +8,13 @@ const products = new Set([56,60])
 const filters = [
   ['All', () => true],
   ['Wildlife', p => p.collection === 'wildlife'],
-  ['Street Photography', p => p.collection === 'street'],
-  ['Portrait Photography', p => people.has(p.id)],
+  ['Street', p => p.collection === 'street'],
+  ['Portrait', p => people.has(p.id)],
   ['Architecture', p => p.collection === 'architecture'],
   ['Landscapes', p => p.collection === 'landscape'],
   ['Events & Culture', p => p.collection === 'stage'],
-  ['Product Photography', p => products.has(p.id)],
-  ['Objects & Details', p => p.collection === 'still-life' && !products.has(p.id)],
+  ['Product', p => products.has(p.id)],
+  ['Monochrome', p => /\bmonochrome\b/i.test(p.alt || '')],
 ]
 
 // Interleave collections deterministically so the full gallery stays mixed and stable.
