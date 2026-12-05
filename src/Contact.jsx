@@ -57,7 +57,7 @@ export default function Contact() {
     <section className="contact-bottom">
       <div>{detail && <figure><Photograph photo={detail} sizes="(max-width: 760px) 100vw, 30vw"/></figure>}
       <p className="contact-kicker">Get in touch</p>
-      {links.length ? <ul className="contact-links">{links.map(link=><li key={link.url}><a href={link.url}>{link.label}</a></li>)}</ul> : <p>Contact details will be available here soon.</p>}</div>
+      {links.length ? <ul className="contact-links">{links.map(link=><li key={link.url}><a href={link.url}>{link.url === site.instagram && <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign:"-0.2em",marginRight:"0.45em"}}><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>}{link.label}</a></li>)}</ul> : <p>Contact details will be available here soon.</p>}</div>
       <form className="contact-form" onSubmit={enquire}>
         <p className="contact-kicker">Send an enquiry</p>
         <div className="contact-fields"><label>Name<input name="name" autoComplete="name" required/></label><label>Email<input name="email" type="email" autoComplete="email" required/></label></div>
