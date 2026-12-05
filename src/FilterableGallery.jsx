@@ -9,7 +9,7 @@ const filters = [
   ['All', () => true],
   ['Wildlife', p => p.collection === 'wildlife'],
   ['Street Photography', p => p.collection === 'street'],
-  ['People Photography', p => people.has(p.id)],
+  ['Portrait Photography', p => people.has(p.id)],
   ['Architecture', p => p.collection === 'architecture'],
   ['Landscapes', p => p.collection === 'landscape'],
   ['Events & Culture', p => p.collection === 'stage'],

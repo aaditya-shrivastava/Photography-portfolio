@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { asset, collections, route, selectedWorks } from './collections'
 import { site } from './site'
 import FilterableGallery from './FilterableGallery'
+import About from './About'
 import './style.css'
 
 const collectionById = new Map(collections.map(collection => [collection.id, collection]))
@@ -97,10 +98,7 @@ function App() {
         <h1>{title}</h1>
       </div>
       {page === 'gallery' && <FilterableGallery />}
-      {page === 'about' && <section className="information">
-        <h2>{site.name}</h2>
-        <p>{site.biography || 'Aaditya Shrivastava’s photography portfolio brings together wildlife, street scenes, built spaces, landscapes, live performance and still life.'}</p>
-      </section>}
+      {page === 'about' && <About />}
       {page === 'contact' && <Contact />}
       {title === 'Page not found' && <a href={route('gallery')}>Return to Gallery</a>}
     </main>
