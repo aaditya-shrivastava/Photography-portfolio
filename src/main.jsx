@@ -19,14 +19,14 @@ function readRoute() {
   return ['', 'home', 'selected', 'photography'].includes(id) || collectionById.has(id) ? 'gallery' : id
 }
 
-function Sidebar({ page, menu, setMenu }) {
+function Header({ page, menu, setMenu }) {
   const link = (id, label) => <a key={id} href={route(id)}
     aria-current={page === id ? 'page' : undefined} onClick={() => setMenu(false)}>{label}</a>
 
-  return <header className="sidebar">
+  return <header className="topbar">
     <a className="wordmark" href={route('gallery')} aria-label={site.name + ' — Gallery'} onClick={() => setMenu(false)}>
-      Aaditya<br />Shrivastava
-      <span>{site.title}</span>
+      <span className="brand-name">Aaditya Shrivastava</span>
+      <span className="brand-subtitle">{site.title}</span>
     </a>
     <button className="menu-toggle" type="button" aria-expanded={menu} aria-controls="site-nav"
       onClick={() => setMenu(!menu)}>{menu ? 'Close menu' : 'Menu'}</button>
@@ -35,7 +35,6 @@ function Sidebar({ page, menu, setMenu }) {
       {link('about', pages.about)}
       {link('contact', pages.contact)}
     </nav>
-    <small className="copyright">© {site.name}</small>
   </header>
 }
 
@@ -80,7 +79,7 @@ function App() {
       event.preventDefault()
       main.current.focus()
     }}>Skip to content</a>
-    <Sidebar page={page} menu={menu} setMenu={setMenu} />
+    <Header page={page} menu={menu} setMenu={setMenu} />
     <main ref={main} tabIndex={-1} id="main">
       <div className="page-heading">
         <h1>{title}</h1>
@@ -90,6 +89,7 @@ function App() {
       {page === 'contact' && <Contact />}
       {title === 'Page not found' && <a href={route('gallery')}>Return to Gallery</a>}
     </main>
+    <footer className="site-footer">© {site.name}</footer>
   </>
 }
 
