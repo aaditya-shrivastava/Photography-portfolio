@@ -3,8 +3,6 @@ import { collections } from './collections'
 import { Gallery } from './Photography'
 import './filterable-gallery.css'
 
-const photos = collections.flatMap(collection => collection.photos)
-const unique = [...new Map(photos.map(photo => [photo.id, photo])).values()]
 const people = new Set([4,6,12,13,15,20,27,38,51,52,55,62,9,18,31,37,40,41,45])
 const products = new Set([56,60])
 const filters = [
@@ -19,18 +17,37 @@ const filters = [
   ['Objects & Details', p => p.collection === 'still-life' && !products.has(p.id)],
 ]
 
+// Interleave collections deterministically so the full gallery stays mixed and stable.
+const mixed = [];
+const groups = collections.map(c => c.photos);
+const seen = new Set();
+for (let i = 0; i < Math.max(0, ...groups.map(g => g.length)); i++) {
+  for (const group of groups) {
+    const photo = group[i];
+    if (photo && !seen.has(photo.id)) { mixed.push(photo); seen.add(photo.id); }
+  }
+}
+
 export default function FilterableGallery() {
   const [active, setActive] = useState('All')
   const matches = filters.find(([label]) => label === active)[1]
-  const ordered = active === 'All' ? unique : [...unique.filter(matches), ...unique.filter(p => !matches(p))]
+  const filtered = active === 'All' ? [] : mixed.filter(matches)
   return <section className="filterable-gallery" aria-label="Complete photography gallery">
-    <div className="gallery-filters" role="group" aria-label="Prioritize photographs by category">
+    <div className="gallery-filters" role="group" aria-label="Filter photographs by category">
       {filters.map(([label]) => <button key={label} type="button"
-        aria-pressed={active === label} onClick={() => setActive(label)}>{label}</button>)}
+        aria-pressed={active === label} onClick={() => setActive(label)}>{label === 'All' ? 'All Photos' : label}</button>)}
     </div>
-    <p className="filter-status" aria-live="polite">{active === 'All' ? 'All photographs' : active + ' photographs first — full gallery below'}</p>
-    <div className="filter-results" key={active}>
-      <Gallery photos={ordered} />
-    </div>
+    <p className="filter-status" role="status">{active === 'All' ? mixed.length + ' photographs' : filtered.length + ' matching photographs'}</p>
+    {active !== 'All' && <section className="filter-results" key={active} aria-label={active + ' photographs'}>
+      <div className="gallery-section-heading">
+        <h2>{active} <span>{filtered.length} photos</span></h2>
+        <button type="button" className="clear-filter" onClick={() => setActive('All')}>Clear filter ×</button>
+      </div>
+      {filtered.length ? <Gallery photos={filtered} /> : <p>No photographs in this category yet.</p>}
+    </section>}
+    <section className="complete-gallery" aria-label="All photographs">
+      {active !== 'All' && <div className="gallery-section-heading"><h2>All Photos <span>{mixed.length} photos</span></h2></div>}
+      <Gallery photos={mixed} />
+    </section>
   </section>
 }
