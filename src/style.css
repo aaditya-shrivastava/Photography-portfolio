@@ -29,7 +29,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline
 .subnav { display: grid; gap: 9px; margin: -4px 0 5px; padding-left: 13px; border-left: 1px solid var(--line); }
 .copyright { display: block; margin-top: 41px; color: var(--muted); font-size: .75rem; }
 .menu-toggle { display: none; }
-main { margin-left: var(--rail); padding: 53px var(--edge) 64px 0; max-width: calc(var(--rail) + 1400px); }
+main { margin-left: var(--rail); padding: 40px var(--edge) 64px 24px; max-width: calc(var(--rail) + 1400px); }
 main:focus { outline: none; }
 .page-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px 24px; margin: 0 0 24px; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
 h1 { margin: 0; font: 400 clamp(36px, 4.35vw, 70px)/1.05 var(--serif); letter-spacing: -.057em; }
@@ -37,11 +37,14 @@ h1 { margin: 0; font: 400 clamp(36px, 4.35vw, 70px)/1.05 var(--serif); letter-sp
 .breadcrumb { display: inline-block; margin-bottom: 13px; color: var(--muted); }
 .intro { margin: -4px 0 29px; color: var(--muted); }
 .gallery, .collection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(26px, 4.2vw, 68px) clamp(18px, 3vw, 46px); align-items: start; }
-.selected-gallery { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.gallery { display: block; columns: 3; column-gap: 24px; }
+.gallery .frame { display: inline-block; width: 100%; break-inside: avoid; margin: 0 0 24px; vertical-align: top; }
+@media (max-width: 1100px) { .gallery { columns: 2; } }
+@media (max-width: 600px) { .gallery { columns: 1; } }
 .frame { margin: 0; min-width: 0; }
 .frame.wide { grid-column: 1 / -1; }
 .photo-button { display: block; width: 100%; border: 0; padding: 0; background: #efede6; cursor: zoom-in; }
-.photo { display: block; width: 100%; height: auto; opacity: .94; transition: opacity 180ms ease; }
+.photo { display: block; width: 100%; height: auto; opacity: 1; transition: opacity 180ms ease; }
 .photo.is-loaded { opacity: 1; }
 .photo-button:hover .photo, .collection:hover .photo { opacity: .88; }
 figcaption { margin-top: 10px; font-size: .875rem; color: var(--muted); }
@@ -67,11 +70,6 @@ body.viewer-open { overflow: hidden; }
 .viewer-image { display: grid; place-items: center; min-height: 0; }
 .viewer-image .photo { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .viewer-image .image-error { max-width: 260px; max-height: 100%; }
-@media (min-width: 761px) {
-  .selected-gallery .frame:first-child .photo-button {
-    max-width: max(65%, calc((100svh - 184px) * var(--photo-ratio)));
-  }
-}
 @media (max-width: 760px) {
   .sidebar { position: relative; width: auto; padding: 23px 20px 16px; overflow: visible; border-bottom: 1px solid var(--line); }
   .wordmark { font-size: 27px; }
@@ -88,4 +86,40 @@ body.viewer-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
+}
+
+
+/* Selected Works: six original photographs in equally sized collection tiles. */
+.selected-collections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 24px;
+  align-items: start;
+}
+.selected-tile { display: block; min-width: 0; }
+.selected-cover {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #efede6;
+}
+.selected-cover .photo, .selected-cover .image-error {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.selected-cover .image-error { display: grid; aspect-ratio: auto !important; }
+.selected-tile h2 {
+  margin: 10px 0 0;
+  font: 400 clamp(19px, 1.55vw, 25px)/1.2 var(--serif);
+  letter-spacing: -.025em;
+}
+.selected-tile:hover { text-decoration: none; }
+.selected-tile:hover h2 { text-decoration: underline; text-underline-offset: .18em; }
+@media (min-width: 1101px) {
+  .selected-collections { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .selected-collections { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
