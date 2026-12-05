@@ -3,12 +3,14 @@ import { createRoot } from 'react-dom/client'
 import { asset, collections, route, selectedWorks } from './collections'
 import { CollectionIndex, Gallery } from './Photography'
 import { site } from './site'
+import FilterableGallery from './FilterableGallery'
 import './style.css'
 
 const collectionById = new Map(collections.map(collection => [collection.id, collection]))
 const pages = {
   home: 'Selected Works',
   photography: 'Collections',
+  gallery: 'Gallery',
   about: 'About',
   contact: 'Contact',
 }
@@ -32,6 +34,7 @@ function Sidebar({ page, menu, setMenu }) {
     <nav className={menu ? 'navigation is-open' : 'navigation'} aria-label="Main" id="site-nav">
       {link('home', pages.home)}
       {link('photography', pages.photography)}
+      {link('gallery', pages.gallery)}
       <div className="subnav">{collections.map(collection => link(collection.id, collection.title))}</div>
       {link('about', pages.about)}
       {link('contact', pages.contact)}
@@ -76,6 +79,7 @@ function App() {
       about: 'About Aaditya Shrivastava and the photography in this portfolio.',
       contact: 'Photography enquiries and social profiles for Aaditya Shrivastava.',
       photography: 'Browse the photography collections of Aaditya Shrivastava.',
+      gallery: 'Explore the complete curated photography gallery of Aaditya Shrivastava.',
     })[page] ?? site.description
     const fullTitle = title + ' | ' + site.name
     const photo = album?.cover ?? selectedWorks[0]
@@ -106,6 +110,7 @@ function App() {
       {page === 'home' && <Gallery key={page} photos={selectedWorks} selected collectionById={collectionById} />}
       {album && <Gallery key={album.id} photos={album.photos} />}
       {page === 'photography' && <CollectionIndex collections={collections} />}
+      {page === 'gallery' && <FilterableGallery />}
       {page === 'about' && <section className="information">
         <h2>{site.name}</h2>
         <p>{site.biography || 'Aaditya Shrivastava’s photography portfolio brings together wildlife, street scenes, built spaces, landscapes, live performance and still life.'}</p>
