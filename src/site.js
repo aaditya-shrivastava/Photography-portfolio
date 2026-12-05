@@ -6,6 +6,6 @@ export const site = {
   email: 'aadityashrivastava2004@gmail.com',
   instagram: 'https://www.instagram.com/shutter.gazee/',
   profiles: [],
-  enquiryEndpoint: '', // Set to the verified Formspree endpoint.
+  enquiryEndpoint: 'https://formspree.io/f/xyejygop',
   enquirySubject: 'Photography enquiry',
 }
