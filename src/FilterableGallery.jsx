@@ -9,8 +9,8 @@ const culture = new Set([29,37])
 const monochrome = new Set([4, 11, 12, 13, 36])
 const filters = [
   ['All', () => true],
-  ['Wildlife', p => p.collection === 'wildlife'],
-  ['Street', p => p.collection === 'street' && !monochrome.has(p.id)],
+  ['Wildlife', p => p.collection === 'wildlife' || p.id === 63],
+  ['Street', p => p.collection === 'street' && p.id !== 63 && !monochrome.has(p.id)],
   ['Portrait', p => people.has(p.id)],
   ['Architecture', p => p.collection === 'architecture'],
   ['Landscapes', p => p.collection === 'landscape'],
