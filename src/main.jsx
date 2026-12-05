@@ -4,17 +4,19 @@ import { asset, collections, route, selectedWorks } from './collections'
 import { site } from './site'
 import FilterableGallery from './FilterableGallery'
 import About from './About'
+import Contact from './Contact'
 import './style.css'
 
 const collectionById = new Map(collections.map(collection => [collection.id, collection]))
 const pages = {
   gallery: 'Gallery',
   about: 'About',
+  contact: 'Contact',
 }
 
 function readRoute() {
   const id = location.hash.replace(/^#\/?/, '')
-  return ['', 'home', 'selected', 'photography', 'contact'].includes(id) || collectionById.has(id) ? 'gallery' : id
+  return ['', 'home', 'selected', 'photography'].includes(id) || collectionById.has(id) ? 'gallery' : id
 }
 
 function Sidebar({ page, menu, setMenu }) {
@@ -31,6 +33,7 @@ function Sidebar({ page, menu, setMenu }) {
     <nav className={menu ? 'navigation is-open' : 'navigation'} aria-label="Main" id="site-nav">
       {link('gallery', pages.gallery)}
       {link('about', pages.about)}
+      {link('contact', pages.contact)}
     </nav>
     <small className="copyright">© {site.name}</small>
   </header>
@@ -55,6 +58,7 @@ function App() {
 
   useEffect(() => {
     const description = ({
+      contact: 'Photography enquiries and creative collaborations with Aaditya Shrivastava.',
       about: 'About Aaditya Shrivastava and the photography in this portfolio.',
       gallery: 'Explore the complete curated photography gallery of Aaditya Shrivastava.',
     })[page] ?? site.description
@@ -83,6 +87,7 @@ function App() {
       </div>
       {page === 'gallery' && <FilterableGallery />}
       {page === 'about' && <About />}
+      {page === 'contact' && <Contact />}
       {title === 'Page not found' && <a href={route('gallery')}>Return to Gallery</a>}
     </main>
   </>
