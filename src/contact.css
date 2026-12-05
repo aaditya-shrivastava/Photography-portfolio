@@ -1,0 +1,29 @@
+.contact-page {max-width:1120px;padding-top:clamp(12px,3vw,36px);}
+.contact-page figure {margin:0;min-width:0;}
+.contact-page h2 {font:400 clamp(32px,4vw,58px)/1.08 var(--serif);letter-spacing:-.045em;margin:0 0 18px;}
+.contact-page p {color:var(--muted);line-height:1.7;}
+.contact-page .contact-kicker {color:var(--accent);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;}
+.contact-hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,56px);align-items:center;}
+.contact-hero .photo {aspect-ratio:16/10;object-fit:cover;}
+.contact-chapter,.contact-bottom {border-top:1px solid var(--line);margin-top:clamp(32px,5vw,70px);padding-top:28px;}
+.contact-chapter h2 {font-size:clamp(28px,3vw,44px);}
+.contact-projects {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.contact-projects>div {border:1px solid var(--line);background:var(--surface);padding:20px 16px;border-radius:8px;}
+.contact-projects h3 {font-size:1rem;margin:0 0 8px;font-weight:500;}
+.contact-projects p {font-size:.875rem;margin:0;}
+.contact-bottom {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);}
+.contact-bottom figure {margin-bottom:24px;}
+.contact-bottom figure .photo {aspect-ratio:4/3;object-fit:cover;}
+.contact-links {list-style:none;padding:0;overflow-wrap:anywhere;}
+.contact-links a {text-decoration:underline;}
+.contact-form {display:grid;gap:14px;align-content:start;min-width:0;}
+.contact-fields {display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.contact-form label {display:grid;gap:6px;font-size:.85rem;min-width:0;}
+.contact-form input,.contact-form select,.contact-form textarea {width:100%;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:12px;color:var(--ink);font:inherit;}
+.contact-form textarea {resize:vertical;}
+.contact-form button {border:0;background:var(--accent);color:var(--paper);padding:13px;cursor:pointer;border-radius:5px;font-weight:600;}
+.contact-form button:disabled {opacity:.5;cursor:not-allowed;}
+.contact-form .contact-note {font-size:.8rem;margin:0;}
+@media(max-width:1050px){.contact-projects{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:760px){.contact-hero,.contact-bottom{grid-template-columns:1fr;}}
+@media(max-width:420px){.contact-fields,.contact-projects{grid-template-columns:1fr;}}
