@@ -6,17 +6,18 @@ import './filterable-gallery.css'
 const people = new Set([4,6,12,13,15,20,27,38,51,52,55,62,9,18,31,37,40,41,45])
 const products = new Set([56,60])
 const culture = new Set([29,37])
+const monochrome = new Set([4, 11, 12, 13, 36])
 const filters = [
   ['All', () => true],
   ['Wildlife', p => p.collection === 'wildlife'],
-  ['Street', p => p.collection === 'street'],
+  ['Street', p => p.collection === 'street' && !monochrome.has(p.id)],
   ['Portrait', p => people.has(p.id)],
   ['Architecture', p => p.collection === 'architecture'],
   ['Landscapes', p => p.collection === 'landscape'],
   ['Events', p => p.collection === 'stage' && !culture.has(p.id)],
   ['Culture', p => culture.has(p.id)],
   ['Product', p => products.has(p.id)],
-  ['Monochrome', p => new Set([4, 11, 12, 13, 36]).has(p.id)],
+  ['Monochrome', p => monochrome.has(p.id)],
 ]
 
 // Interleave collections deterministically so the full gallery stays mixed and stable.
