@@ -12,8 +12,8 @@ export function Photograph({ photo, sizes = gallerySizes, priority = false, view
     return <span className="image-error" role="img" aria-label={photo.alt}
       style={{ aspectRatio: photo.aspectRatio }}>Photograph unavailable</span>
   }
-  return <img className={loaded ? 'photo is-loaded' : 'photo'} src={asset(fallback.path)}
-    srcSet={variants.map(source => asset(source.path) + ' ' + source.width + 'w').join(', ')}
+  return <img className={loaded ? 'photo is-loaded' : 'photo'} src={asset(viewer && photo.originalPath ? photo.originalPath : fallback.path)}
+    srcSet={viewer && photo.originalPath ? undefined : variants.map(source => asset(source.path) + ' ' + source.width + 'w').join(', ')}
     sizes={sizes} width={photo.width} height={photo.height} alt={photo.alt}
     loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'}
     decoding="async" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} />

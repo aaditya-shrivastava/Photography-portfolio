@@ -6,7 +6,7 @@ import './filterable-gallery.css'
 const people = new Set([4,6,12,13,15,20,27,38,51,52,55,62,9,18,31,37,40,41,45])
 const products = new Set([56,60])
 const culture = new Set([29,37])
-const monochrome = new Set([4, 11, 12, 13, 36])
+const monochrome = new Set([4, 11, 12, 13, 36, 43, 44])
 const filters = [
   ['All', () => true],
   ['Wildlife', p => p.collection === 'wildlife' || p.id === 63],

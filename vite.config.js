@@ -19,7 +19,7 @@ export default defineConfig({
     },
     writeBundle({ dir }) {
       for (const photo of inventory.photos) {
-        for (const source of photo.sources) {
+        for (const source of [...photo.sources, ...(photo.originalPath ? [{ path: photo.originalPath }] : [])]) {
           const destination = resolve(dir, source.path)
           mkdirSync(dirname(destination), { recursive: true })
           copyFileSync(resolve('public', source.path), destination)

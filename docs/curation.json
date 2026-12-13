@@ -89,7 +89,9 @@
         31,
         37,
         41,
-        45
+        45,
+        43,
+        44
       ]
     },
     {
@@ -317,14 +319,14 @@
       null
     ],
     [
-      "Distant performer on a dark stage edged in pink light",
+      "Performer on stage in monochrome",
       "Stage & Ritual",
-      "Dark frame with a distant subject. #40 gives the instrumentalist clearer emphasis."
+      null
     ],
     [
-      "Guitarist under purple light with audience silhouettes",
+      "Guitarist on stage in monochrome",
       "Stage & Ritual",
-      "Repeats the guitarist subject and palette of #41 with a more obstructed view."
+      null
     ],
     [
       "Singer framed by fans of blue-white light",
